@@ -1,0 +1,360 @@
+/* Cores principais do projeto */
+:root {
+  --vermelho: #E3350D;
+  --verde: #4DAD5B;
+  --azul: #3B4CCA;
+  --amarelo: #FFDE00;
+  --fundo: #F4F5F7;
+  --branco: #FFFFFF;
+  --texto: #222222;
+  --roxo: #A33CCB;
+  --rosa: #F85888;
+  --azul-dragao: #7038F8;
+  --rosa-claro: #EE99AC;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--fundo);
+  color: var(--texto);
+}
+
+/* Cabeçalho e menu */
+header {
+  background-color: var(--azul);
+  color: var(--branco);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  border-bottom: 4px solid var(--amarelo);
+}
+
+.logo {
+  color: var(--amarelo);
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  display: block;
+  padding: 7px 10px;
+  color: var(--branco);
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.2s;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  background-color: var(--vermelho);
+}
+
+/* Área principal */
+main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+
+.titulo-pagina {
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--vermelho);
+}
+
+/* Página inicial */
+.hero {
+  padding: 60px 30px;
+  margin-bottom: 35px;
+  border-radius: 12px;
+  background: var(--vermelho);
+  color: var(--branco);
+  text-align: center;
+}
+
+.hero h1 {
+  margin-bottom: 15px;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.hero p {
+  margin-bottom: 25px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.btn-cta {
+  display: inline-block;
+  padding: 12px 25px;
+  border-radius: 6px;
+  background: var(--amarelo);
+  color: var(--texto);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn-cta:hover {
+  filter: brightness(0.95);
+}
+
+.grid-categorias {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card-cat {
+  min-height: 150px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  background: var(--branco);
+  color: var(--texto);
+  text-align: center;
+  text-decoration: none;
+  border-radius: 9px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.10);
+  transition: transform 0.2s;
+}
+
+.card-cat:hover {
+  transform: translateY(-4px);
+}
+
+.card-veneno { border-top: 6px solid var(--roxo); }
+.card-psiquico { border-top: 6px solid var(--rosa); }
+.card-dragao { border-top: 6px solid var(--azul-dragao); }
+.card-fada { border-top: 6px solid var(--rosa-claro); }
+
+/* Página Sobre */
+.sobre-conteudo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 30px;
+  background: var(--branco);
+  border-radius: 10px;
+}
+
+.sobre-figura {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: #F9F9F9;
+  border-radius: 8px;
+}
+
+.sobre-figura img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}
+
+.sobre-figura figcaption {
+  color: #666666;
+  font-size: 14px;
+  text-align: center;
+}
+
+.sobre-texto h2 { margin-bottom: 15px; }
+.sobre-texto p { margin-bottom: 15px; line-height: 1.6; }
+
+/* Cards de Pokémon */
+.grid-pokemon {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card-pokemon {
+  min-width: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  background: var(--branco);
+  border-top: 6px solid var(--roxo);
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.10);
+  overflow: hidden;
+}
+
+.pagina-psiquico .card-pokemon { border-top-color: var(--rosa); }
+.pagina-dragao .card-pokemon { border-top-color: var(--azul-dragao); }
+.pagina-fada .card-pokemon { border-top-color: var(--rosa-claro); }
+
+.poke-figura {
+  width: 100%;
+  height: 190px;
+  margin-bottom: 15px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #F4F5F7;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.poke-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.poke-nome {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.poke-tipos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+  list-style: none;
+}
+
+.badge {
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--branco);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.bg-roxo { background: var(--roxo); }
+.bg-rosa { background: var(--rosa); }
+.bg-azul { background: var(--azul-dragao); }
+.bg-rosa-claro { background: #D66D8C; }
+.bg-verde { background: var(--verde); }
+.bg-cinza { background: #666666; }
+
+.poke-poderes {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.poke-poderes h3 {
+  margin-bottom: 7px;
+  font-size: 16px;
+}
+
+.poke-poderes ul {
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+/* Página dos criadores */
+.lista-criadores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card-criador {
+  min-width: 0;
+  min-height: 170px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--branco);
+  border-radius: 9px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.10);
+}
+
+.lateral-vermelha { border-left: 8px solid var(--vermelho); }
+.lateral-verde { border-left: 8px solid var(--verde); }
+.lateral-azul { border-left: 8px solid var(--azul); }
+.lateral-amarela { border-left: 8px solid var(--amarelo); }
+
+.criador-figura {
+  width: 110px;
+  height: 110px;
+  flex: 0 0 110px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #F0F0F0;
+  border-radius: 50%;
+}
+
+.criador-figura img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.criador-info h2 { margin-bottom: 8px; font-size: 19px; }
+.criador-info p { color: #555555; line-height: 1.5; }
+
+/* Rodapé */
+footer {
+  margin-top: 40px;
+  padding: 20px;
+  background: var(--azul);
+  color: var(--branco);
+  text-align: center;
+}
+
+/* Ajustes para tablets e celulares */
+@media (max-width: 900px) {
+  .grid-categorias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-pokemon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lista-criadores { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  header { justify-content: center; padding: 15px; }
+  nav ul { justify-content: center; }
+  nav a { padding: 6px 8px; font-size: 14px; }
+  main { margin: 22px auto; padding: 0 14px; }
+  .hero { padding: 40px 18px; }
+  .grid-categorias,
+  .grid-pokemon,
+  .sobre-conteudo { grid-template-columns: 1fr; }
+  .sobre-conteudo { padding: 18px; }
+  .card-criador { flex-direction: column; text-align: center; }
+}
+
+
+/* Mensagem de carregamento da PokéAPI */
+.aviso-api {
+  margin: -10px 0 18px;
+  color: #555555;
+  font-size: 14px;
+}

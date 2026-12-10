@@ -1,16 +1,108 @@
-VScode: 
-     Javascript:
-é o suporte nativo que o editor Visual Studio Code oferece para escrever, editar, depurar e organizar códigos na linguagem JavaScript (arquivos .js), geralmente junto com HTML e CSS ou com ambientes como o Node.js. 
+-> Documentação completa de Requisitos no README.md (RFs, RNFs e Regras de Negócio). 
+*Requisitos funcionais*
+RF01 – Mostrar os Pokémon: O site deverá buscar informações na PokéAPI e mostrar pelo menos 6 Pokémon em cada página de categoria.
+RF02 – Menu de navegação: O site deverá ter um menu para que os visitantes consigam acessar todas as páginas: Home, Fogo, Água, Terra, Planta e Equipe.
+RF03 – Informações dos Pokémon: Cada carta deverá mostrar o nome, o número de identificação, a imagem, o tipo, a altura e o peso do Pokémon.
+RF04 – Separação por categorias: Os Pokémon deverão ser organizados de acordo com seus tipos, ficando cada categoria em sua própria página.
+RF05 – Página da equipe: O site deverá ter uma página com a apresentação dos integrantes do grupo, mostrando o nome, a foto, a função de cada um e o link do GitHub.
+RF06 – Carregamento dos dados: O site deverá buscar automaticamente as informações dos Pokémon na PokéAPI assim que o visitante acessar uma página de elemento.
+RF07 – Mensagem de carregamento: Enquanto as informações estiverem sendo buscadas, o site deverá mostrar uma mensagem avisando que as cartas estão carregando.
+RF08 – Aviso de erro: Caso não seja possível carregar os dados da API, o site deverá apresentar uma mensagem informando que ocorreu um erro.
+RF09 – Exibição das imagens: O site deverá carregar as imagens oficiais dos Pokémon em suas respectivas cartas.
+RF10 – Acesso ao GitHub: Na página da equipe, o visitante deverá conseguir acessar o perfil do GitHub de cada integrante por meio do link disponibilizado.
+*Requisitos Não Funcionais (RNF)*
+Os requisitos não funcionais estão relacionados à qualidade, à aparência e ao funcionamento do site.
+RNF01 – Adaptação às telas: O site deverá funcionar em computadores, tablets e celulares, ajustando o tamanho e a organização dos elementos conforme a tela.
+RNF02 – Facilidade de uso: As páginas deverão ser organizadas e fáceis de entender, para que qualquer pessoa consiga navegar pelo site sem dificuldades.
+RNF03 – Carregamento: As informações dos Pokémon deverão ser carregadas de forma eficiente, utilizando JavaScript para buscar os dados na API sem precisar recarregar toda a página.
+RNF04 – Compatibilidade: O site deverá funcionar corretamente nos navegadores mais utilizados, como Google Chrome, Microsoft Edge e Mozilla Firefox.
+RNF05 – Organização visual: Todas as páginas deverão seguir um mesmo padrão de organização, mantendo as cores, fontes e menus, mas com detalhes visuais diferentes para cada elemento.
+RNF06 – Tempo de resposta: O site deverá buscar e apresentar as informações sem causar demora desnecessária durante a navegação.
+RNF07 – Organização do código: Os arquivos HTML, CSS e JavaScript deverão ficar separados em suas respectivas pastas, facilitando a organização e futuras alterações.
+RNF08 – Segurança e confiabilidade: O site deverá utilizar a PokéAPI pública sem depender de senhas ou chaves secretas para realizar as consultas.
+RNF09 – Facilidade de manutenção: O código deverá ser organizado e conter nomes claros nas funções, classes e variáveis, facilitando a identificação e a correção de possíveis erros.
+Regras de Negócio (RN)
+As regras de negócio definem algumas condições que deverão ser seguidas para que as informações sejam apresentadas corretamente no site.
+RN01 – Conversão de medidas: A altura e o peso recebidos pela PokéAPI deverão ser divididos por 10 para serem apresentados em metros (m) e quilogramas (kg).
+RN02 – Nome dos Pokémon: Os nomes dos Pokémon deverão ser apresentados em letras maiúsculas nas cartas, mantendo um padrão de identificação.
+RN03 – Organização das cartas: Cada Pokémon deverá aparecer na página correspondente ao seu elemento, respeitando a categoria escolhida para aquela página.
+
+*Cronograma interno da equipe com carga horária e responsáveis.*
+Durante o desenvolvimento do nosso projeto PokéCards TCG, organizamos um cronograma interno para dividir as atividades entre os integrantes da equipe e estabelecer um prazo para cada etapa. Nosso objetivo foi manter o trabalho organizado, facilitar a comunicação entre todos e garantir que as tarefas fossem realizadas dentro do tempo previsto.
+A carga horária planejada para o desenvolvimento do projeto foi de 20 horas no total, considerando a participação de toda a equipe, formada por Amanda, Mirella, Lívia e Luiz. Esse tempo foi dividido entre as atividades de planejamento, levantamento de requisitos, organização dos arquivos, desenvolvimento do site, integração com a PokéAPI e realização dos testes.
+*Cronograma interno da equipe*
+*Etapa*
+*Atividade*
+*Responsáveis*
+*Carga horária*
+1
+Planejamento e organização da equipe
+Mirella
+  2h
+2
+Levantamento dos requisitos (RF, RNF e RN)
+Amanda, Lívia e Luiz 
+  3h
+3
+Criação do repositório e estrutura de pastas
+Amanda e Mirella
+  2h
+4
+Desenvolvimento do HTML e CSS
+Mirella e Lívia
+  5h
+5
+Integração com a PokéAPI e JavaScript
+Mirella
+  5h
+ 6
+Testes, correções e revisão final
+Amanda, Mirella, Lívia e Luiz
+  3h
+ Total
 
 
-     GitHub:
-é a integração que permite conectar o editor de código (Visual Studio Code) aos repositórios remotos na nuvem do GitHub, usando o Git por baixo dos panos para versionar, enviar e colaborar em projetos sem precisar sair do editor. 
+  Equipe
+  20h
 
+-> Dividimos as atividades de acordo com as necessidades do projeto e com as responsabilidades de cada integrante. Dessa maneira, conseguimos organizar melhor o que precisava ser feito em cada etapa e acompanhar o andamento do desenvolvimento.
+*Divisão de responsabilidades*
+*Integrantes*
+*Cargo*
+*Responsabilidades*
+Mirella e Amanda
+ Scrum Master / Líder Técnico
+ Criar o repositório, organizar a equipe e gerenciar o Kanban.
+Amanda, Mirella  Lívia e luiz
+ Product Owner / Documentador
+ Elaborar os requisitos, README e wireframe.
+Mirella e Lívia
+  Desenvolvedor Frontend
+ Desenvolver a estrutura HTML das páginas.
+Mirella
+  Desenvolvedor Frontend
+  Desenvolver o CSS, a identidade visual e a responsividade.
+Mirella e Amanda
+ Desenvolvedor de Integração
+ Implementar o JavaScript e o consumo da PokéAPI.
+Luiz e Mirella
+  QA Tester / Revisor
+ Realizar testes, identificar erros e revisar Pull Requests.
 
-     Css:
-é a linguagem usada para definir o visual de páginas web (cores, fontes, espaçamentos, tamanhos e layouts).
+-> Também organizamos as funções de cada integrante para que todos soubessem quais atividades deveriam realizar. Algumas tarefas foram compartilhadas entre os membros, enquanto outras ficaram sob responsabilidade de uma pessoa específica. Isso ajudou a evitar desorganização e facilitou o acompanhamento das atividades.
+*Cronograma por marcos avaliativos*
+*Marco*
+*Atividades*
+*Prazo sugerido*
+Marco 1 – Planejamento
+ Requisitos, cronograma, Kanban e descrição da Home.
+   Semana 1
+Marco 2 – Setup e Prototipação
+  GitHub, estrutura de pastas, wireframe e arquivos iniciais.
+  Semana 2
+Marco 3 – Produção e Integração
+  API, cartas, páginas elementais, testes e revisão.
+  Semanas 3 e 4
 
-
-     Html:
-HTML é a linguagem de marcação que estrutura o conteúdo de uma página web (como títulos, parágrafos, links e imagens), e no VScode ele é editado em arquivos .html com suporte nativo do editor 
-]
+-> Para acompanhar o desenvolvimento, dividimos o projeto em três marcos. No primeiro, trabalhamos na parte de planejamento, organizando os requisitos, o cronograma e o Kanban. No segundo, começamos a preparação do ambiente de desenvolvimento, criando o repositório no GitHub, organizando as pastas e desenvolvendo o wireframe. No terceiro, concentramos nossos esforços na construção do site, na integração com a PokéAPI, na criação das cartas e das páginas dos tipos de Pokémon, além dos testes e das correções necessárias.
+Com essa organização, conseguimos ter uma visão melhor de todas as etapas necessárias para desenvolver o PokéCards TCG. A divisão das tarefas e a definição dos responsáveis facilitam nosso trabalho em equipe, permitindo que cada integrante contribui para o desenvolvimento do projeto. Além disso, o cronograma nos ajudou a acompanhar o que já foi realizado e o que ainda precisa ser concluído, respeitando as 20 horas previstas para o trabalho.

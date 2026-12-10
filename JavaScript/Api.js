@@ -1,11 +1,16 @@
-// Integração com a PokéAPI
-// Documentação: https://pokeapi.co/
+// ==========================================
+// CONEXÃO COM A POKEAPI
+// ==========================================
 
 document.addEventListener("DOMContentLoaded", () => {
-  const cards = document.querySelectorAll(".card-pokemon[data-pokemon]");
+
+  const cards = document.querySelectorAll(".card-pokemon");
   const aviso = document.querySelector(".aviso-api");
 
-  const nomesTipos = {
+  const API = "https://pokeapi.co/api/v2/pokemon/";
+
+  // Tradução dos tipos
+  const tipos = {
     normal: "Normal",
     fire: "Fogo",
     water: "Água",
@@ -26,14 +31,19 @@ document.addEventListener("DOMContentLoaded", () => {
     fairy: "Fada"
   };
 
+  // Formata o nome do Pokémon
   function formatarNome(nome) {
     return nome
       .split("-")
-      .map(parte => parte.charAt(0).toUpperCase() + parte.slice(1))
+      .map(palavra =>
+        palavra.charAt(0).toUpperCase() + palavra.slice(1)
+      )
       .join(" ");
   }
 
-  function criarBadge(tipo) {
+  // Cria os elementos dos tipos
+  function criarTipo(tipo) {
+
     const cores = {
       poison: "bg-roxo",
       psychic: "bg-rosa",
@@ -42,104 +52,143 @@ document.addEventListener("DOMContentLoaded", () => {
       grass: "bg-verde"
     };
 
-    const badge = document.createElement("li");
-    badge.className = `badge ${cores[tipo] || "bg-cinza"}`;
-    badge.textContent = nomesTipos[tipo] || formatarNome(tipo);
-    return badge;
+    const li = document.createElement("li");
+
+    li.className = "badge " + (cores[tipo] || "bg-cinza");
+
+    li.textContent = tipos[tipo] || formatarNome(tipo);
+
+    return li;
   }
 
+  // Busca as informações de cada Pokémon
   async function carregarPokemon(card) {
-    const slug = card.dataset.pokemon;
+
+    const identificador = card.dataset.pokemon;
+
     const imagem = card.querySelector(".poke-img");
     const nome = card.querySelector(".poke-nome");
     const listaTipos = card.querySelector(".poke-tipos");
     const listaHabilidades = card.querySelector(".lista-habilidades");
 
     try {
-      const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${slug}`);
+
+      const resposta = await fetch(API + identificador + "/");
 
       if (!resposta.ok) {
-        throw new Error(`A PokéAPI não encontrou "${slug}".`);
+        throw new Error("Pokémon não encontrado.");
       }
 
       const pokemon = await resposta.json();
 
-      const nomeExibicao = slug === "nidoran-female"
+      // Nome especial para Nidoran fêmea
+      const nomePokemon = Number(identificador) === 29
         ? "Nidoran♀"
         : formatarNome(pokemon.name);
 
-      const arte =
+      // Imagem oficial
+      const imagemPokemon =
         pokemon.sprites.other?.["official-artwork"]?.front_default ||
         pokemon.sprites.other?.home?.front_default ||
         pokemon.sprites.front_default;
 
-      nome.textContent = nomeExibicao;
-      imagem.alt = `Imagem de ${nomeExibicao}`;
+      nome.textContent = nomePokemon;
 
-      if (arte) {
-        imagem.src = arte;
+      if (imagemPokemon) {
+        imagem.src = imagemPokemon;
+        imagem.alt = "Imagem de " + nomePokemon;
       } else {
-        imagem.alt = `Imagem indisponível para ${nomeExibicao}`;
+        imagem.alt = "Imagem não disponível";
       }
 
+      // Tipos
       listaTipos.replaceChildren();
+
       pokemon.types.forEach(item => {
-        listaTipos.appendChild(criarBadge(item.type.name));
+
+        const tipo = criarTipo(item.type.name);
+
+        listaTipos.appendChild(tipo);
+
       });
 
+      // Habilidades
       listaHabilidades.replaceChildren();
-      pokemon.abilities.slice(0, 2).forEach(item => {
+
+      pokemon.abilities.forEach(item => {
+
         const habilidade = document.createElement("li");
-        habilidade.textContent = formatarNome(item.ability.name);
+
+        habilidade.textContent = formatarNome(
+          item.ability.name
+        );
+
         listaHabilidades.appendChild(habilidade);
+
       });
 
       if (pokemon.abilities.length === 0) {
-        const item = document.createElement("li");
-        item.textContent = "Informação não disponível";
-        listaHabilidades.appendChild(item);
+
+        const habilidade = document.createElement("li");
+
+        habilidade.textContent = "Não disponível";
+
+        listaHabilidades.appendChild(habilidade);
+
       }
 
-      card.setAttribute("data-carregado", "true");
+      card.dataset.carregado = "true";
+
     } catch (erro) {
-      console.error(`Erro ao carregar ${slug}:`, erro);
-      nome.textContent = slug === "nidoran-female" ? "Nidoran♀" : formatarNome(slug);
-      imagem.alt = `Não foi possível carregar a imagem de ${nome.textContent}`;
-      listaTipos.innerHTML = '<li class="badge bg-cinza">Indisponível</li>';
-      listaHabilidades.innerHTML = "<li>Não foi possível carregar os dados. Atualize a página.</li>";
-      card.setAttribute("data-erro", "true");
+
+      console.error(
+        "Erro ao carregar Pokémon " + identificador,
+        erro
+      );
+
+      nome.textContent = "Erro ao carregar";
+
+      imagem.alt = "Não foi possível carregar a imagem";
+
+      listaTipos.innerHTML =
+        '<li class="badge bg-cinza">Indisponível</li>';
+
+      listaHabilidades.innerHTML =
+        "<li>Não foi possível carregar as habilidades.</li>";
+
+      card.dataset.erro = "true";
+
     }
+
   }
 
-  if (cards.length > 0) {
-    Promise.all([...cards].map(carregarPokemon)).then(() => {
-      if (aviso) {
-        const erros = document.querySelectorAll('.card-pokemon[data-erro="true"]').length;
-        aviso.textContent = erros === 0
-          ? "Informações carregadas diretamente da PokéAPI."
-          : `Carregamento concluído com ${erros} Pokémon sem resposta. Tente atualizar a página.`;
-      }
-    });
+  // Inicia o carregamento de todos os cards
+  async function iniciarAPI() {
+
+    if (cards.length === 0) return;
+
+    if (aviso) {
+      aviso.textContent = "Carregando informações da PokéAPI...";
+    }
+
+    await Promise.all(
+      Array.from(cards).map(card => carregarPokemon(card))
+    );
+
+    const erros = document.querySelectorAll(
+      '.card-pokemon[data-erro="true"]'
+    ).length;
+
+    if (aviso) {
+
+      aviso.textContent = erros === 0
+        ? "Todos os Pokémon foram carregados com sucesso!"
+        : erros + " Pokémon não puderam ser carregados. Verifique sua conexão.";
+
+    }
+
   }
 
-  // Mantém o carregamento das imagens ilustrativas da página Criadores.
-  document.querySelectorAll(".card-criador[data-pokemon]").forEach(async card => {
-    const slug = card.dataset.pokemon;
-    const imagem = card.querySelector("img");
-    if (!imagem) return;
+  iniciarAPI();
 
-    try {
-      const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${slug}`);
-      if (!resposta.ok) throw new Error("Pokémon não encontrado");
-      const dados = await resposta.json();
-      imagem.src =
-        dados.sprites.other?.["official-artwork"]?.front_default ||
-        dados.sprites.front_default ||
-        "";
-      imagem.alt = `Imagem de ${formatarNome(slug)}`;
-    } catch (erro) {
-      console.error(`Erro ao carregar imagem de ${slug}:`, erro);
-      imagem.alt = `Imagem indisponível de ${formatarNome(slug)}`;
-    }
-  });
 });

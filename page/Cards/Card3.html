@@ -2,126 +2,57 @@
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Pokédex Central - Tipo Dragão</title>
+    <title>Pokédex Central - Tipo Dragão</title>
 
-  <link rel="stylesheet" href="/projeto-pokemon/Style/global.css">
+    <link rel="stylesheet" href="../../Style/global.css">
+    <script src="../../JavaScript/Api.js" defer></script>
 </head>
 
 <body class="pagina-dragao">
 
-  <header>
+    <header>
 
-    <a href="/projeto-pokemon/index.html" class="logo">POKÉMON SITE</a>
+        <a href="../../index.html" class="logo">POKÉMON SITE</a>
 
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="/projeto-pokemon/index.html">Início</a></li>
-        <li><a href="/projeto-pokemon/sobre.html">Sobre</a></li>
-        <li><a href="/projeto-pokemon/page/Cards/Card1.html">Veneno</a></li>
-        <li><a href="/projeto-pokemon/page/Cards/Card2.html">Psíquico</a></li>
-        <li><a href="/projeto-pokemon/page/Cards/Card3.html" aria-current="page">Dragão</a></li>
-        <li><a href="/projeto-pokemon/page/Cards/Card4.html">Fada</a></li>
-        <li><a href="/projeto-pokemon/equipe.html">Criadores</a></li>
-      </ul>
-    </nav>
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="../../index.html">Início</a></li>
+                <li><a href="../../Sobre.html">Sobre</a></li>
+                <li><a href="Card1.html">Veneno</a></li>
+                <li><a href="Card2.html">Psíquico</a></li>
+                <li><a href="Card3.html" aria-current="page">Dragão</a></li>
+                <li><a href="Card4.html">Fada</a></li>
+                <li><a href="../../equipe.html">Criadores</a></li>
+            </ul>
+        </nav>
 
-  </header>
+    </header>
 
-  <main>
+    <main>
 
-    <h1 class="titulo-pagina">Pokémon - Tipo Dragão</h1>
+        <h1 class="titulo-pagina">
+            Cartas Pokémon - Tipo Dragão
+        </h1>
 
-    <p class="aviso-api" role="status">
-      Carregando os Pokémon pela PokéAPI...
-    </p>
+        <p class="aviso-api" role="status" aria-live="polite">
+            Carregando informações da PokéAPI...
+        </p>
 
-    <section class="grid-pokemon">
-
-      <article class="card-pokemon" data-pokemon="deino">
-        <figure class="poke-figura">
-          <img class="poke-img" src="" alt="Deino">
-        </figure>
-        <h2 class="poke-nome">Deino</h2>
-        <ul class="poke-tipos"></ul>
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"></ul>
+        <section
+            id="lista-pokemon"
+            class="grid-pokemon"
+            data-pokemons="deino,zweilous,hydreigon,frigibax,arctibax,baxcalibur"
+            aria-label="Cartas Pokémon do tipo Dragão">
         </section>
-      </article>
 
-      <article class="card-pokemon" data-pokemon="zweilous">
-        <figure class="poke-figura">
-          <img class="poke-img" src="" alt="Zweilous">
-        </figure>
-        <h2 class="poke-nome">Zweilous</h2>
-        <ul class="poke-tipos"></ul>
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"></ul>
-        </section>
-      </article>
+    </main>
 
-      <article class="card-pokemon" data-pokemon="hydreigon">
-        <figure class="poke-figura">
-          <img class="poke-img" src="" alt="Hydreigon">
-        </figure>
-        <h2 class="poke-nome">Hydreigon</h2>
-        <ul class="poke-tipos"></ul>
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"></ul>
-        </section>
-      </article>
-
-      <article class="card-pokemon" data-pokemon="frigibax">
-        <figure class="poke-figura">
-          <img class="poke-img" src="" alt="Frigibax">
-        </figure>
-        <h2 class="poke-nome">Frigibax</h2>
-        <ul class="poke-tipos"></ul>
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"></ul>
-        </section>
-      </article>
-
-      <article class="card-pokemon" data-pokemon="arctibax">
-        <figure class="poke-figura">
-          <img class="poke-img" src="" alt="Arctibax">
-        </figure>
-        <h2 class="poke-nome">Arctibax</h2>
-        <ul class="poke-tipos"></ul>
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"></ul>
-        </section>
-      </article>
-
-      <article class="card-pokemon" data-pokemon="baxcalibur">
-        <figure class="poke-figura">
-          <img class="poke-img" src="" alt="Baxcalibur">
-        </figure>
-        <h2 class="poke-nome">Baxcalibur</h2>
-        <ul class="poke-tipos"></ul>
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"></ul>
-        </section>
-      </article>
-
-    </section>
-
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Projeto Pokémon - Todos os direitos reservados.</p>
-  </footer>
-
-  <script src="/projeto-pokemon/JavaScript/Api.js"></script>
+    <footer>
+        <p>&copy; 2026 Projeto Pokémon - Todos os direitos reservados.</p>
+    </footer>
 
 </body>
-
 </html>

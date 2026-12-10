@@ -1,16 +1,76 @@
-VScode: 
-     Javascript:
-é o suporte nativo que o editor Visual Studio Code oferece para escrever, editar, depurar e organizar códigos na linguagem JavaScript (arquivos .js), geralmente junto com HTML e CSS ou com ambientes como o Node.js. 
+# Pokédex Central - Projeto Integrador TCG
 
+## Sobre o projeto
 
-     GitHub:
-é a integração que permite conectar o editor de código (Visual Studio Code) aos repositórios remotos na nuvem do GitHub, usando o Git por baixo dos panos para versionar, enviar e colaborar em projetos sem precisar sair do editor. 
+A Pokédex Central é um site desenvolvido para apresentar
+informações sobre Pokémon organizados em quatro categorias:
 
+- Veneno
+- Psíquico
+- Dragão
+- Fada
 
-     Css:
-é a linguagem usada para definir o visual de páginas web (cores, fontes, espaçamentos, tamanhos e layouts).
+Cada categoria possui seis Pokémon apresentados em cards
+inspirados no estilo das cartas Pokémon TCG.
 
+## Tecnologias utilizadas
 
-     Html:
-HTML é a linguagem de marcação que estrutura o conteúdo de uma página web (como títulos, parágrafos, links e imagens), e no VScode ele é editado em arquivos .html com suporte nativo do editor 
-]
+- HTML5
+- CSS3
+- JavaScript
+- PokéAPI
+- Git e GitHub
+
+## API utilizada
+
+Documentação oficial:
+https://pokeapi.co/
+
+Endpoint utilizado:
+
+https://pokeapi.co/api/v2/pokemon/{id-ou-nome}
+
+## Informações apresentadas
+
+Cada carta apresenta:
+
+- Número de identificação (ID)
+- Nome do Pokémon
+- Imagem oficial
+- Tipos
+- Altura
+- Peso
+- Habilidades
+
+## Conversão das medidas
+
+A PokéAPI fornece a altura em decímetros
+e o peso em hectogramas.
+
+O JavaScript realiza a conversão:
+
+- Altura: decímetros para metros.
+- Peso: hectogramas para quilogramas.
+
+## Estrutura do projeto
+
+- index.html: página inicial.
+- Sobre.html: apresentação do projeto.
+- equipe.html: integrantes.
+- Style/global.css: estilização.
+- JavaScript/Api.js: consumo da API.
+- page/Cards/Card1.html: tipo Veneno.
+- page/Cards/Card2.html: tipo Psíquico.
+- page/Cards/Card3.html: tipo Dragão.
+- page/Cards/Card4.html: tipo Fada.
+
+## Como executar
+
+1. Abrir a pasta no VS Code.
+2. Instalar a extensão Live Server.
+3. Abrir o index.html.
+4. Clicar com o botão direito.
+5. Selecionar Open with Live Server.
+
+É necessário ter conexão com a internet
+para carregar os dados da PokéAPI.

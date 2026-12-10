@@ -1,113 +1,156 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <meta name="description" content="Pokémon do tipo Veneno.">
+
   <title>Pokédex Central - Tipo Veneno</title>
-  <link rel="stylesheet" href="/projeto-pokemon/Style/global.css">
+
+  <link rel="stylesheet" href="../../Style/global.css">
+  <script src="../../JavaScript/Api.js" defer></script>
 </head>
 
 <body class="pagina-veneno">
 
   <header>
-
-    <a href="/projeto-pokemon/index.html" class="logo">POKÉMON SITE</a>
+    <a href="../../index.html" class="logo">POKÉMON SITE</a>
 
     <nav aria-label="Menu principal">
       <ul>
-        <li><a href="/projeto-pokemon/index.html">Início</a></li>
-        <li><a href="/projeto-pokemon/sobre.html">Sobre</a></li>
-        <li><a href="/projeto-pokemon/page/Cards/Card1.html" aria-current="page">Veneno</a></li>
-        <li><a href="/projeto-pokemon/page/Cards/Card2.html">Psíquico</a></li>
-        <li><a href="/projeto-pokemon/page/Cards/Card3.html">Dragão</a></li>
-        <li><a href="/projeto-pokemon/page/Cards/Card4.html">Fada</a></li>
-        <li><a href="/projeto-pokemon/equipe.html">Criadores</a></li>
+        <li><a href="../../index.html">Início</a></li>
+        <li><a href="../../Sobre.html">Sobre</a></li>
+        <li><a href="Card1.html" aria-current="page">Veneno</a></li>
+        <li><a href="Card2.html">Psíquico</a></li>
+        <li><a href="Card3.html">Dragão</a></li>
+        <li><a href="Card4.html">Fada</a></li>
+        <li><a href="../../equipe.html">Criadores</a></li>
       </ul>
     </nav>
-
   </header>
 
   <main>
 
     <h1 class="titulo-pagina">Pokémon - Tipo Veneno</h1>
 
-    <p class="aviso-api" role="status">
+    <p class="aviso-api" role="status" aria-live="polite">
       Carregando os Pokémon pela PokéAPI...
     </p>
 
     <section class="grid-pokemon">
 
-      <article class="card-pokemon" data-pokemon="1">
+      <article class="card-pokemon" data-pokemon="bulbasaur">
         <figure class="poke-figura">
-          <img class="poke-img" src="" alt="Bulbasaur">
+          <img class="poke-img" alt="Imagem de Bulbasaur" loading="lazy">
         </figure>
+
         <h2 class="poke-nome">Bulbasaur</h2>
-        <ul class="poke-tipos"></ul>
+
+        <ul class="poke-tipos">
+          <li class="badge bg-cinza">Carregando...</li>
+        </ul>
+
         <section class="poke-poderes">
           <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"></ul>
+          <ul class="lista-habilidades">
+            <li>Buscando informações na PokéAPI...</li>
+          </ul>
         </section>
       </article>
 
-      <article class="card-pokemon" data-pokemon="2">
+      <article class="card-pokemon" data-pokemon="ivysaur">
         <figure class="poke-figura">
-          <img class="poke-img" src="" alt="Ivysaur">
+          <img class="poke-img" alt="Imagem de Ivysaur" loading="lazy">
         </figure>
+
         <h2 class="poke-nome">Ivysaur</h2>
-        <ul class="poke-tipos"></ul>
+
+        <ul class="poke-tipos">
+          <li class="badge bg-cinza">Carregando...</li>
+        </ul>
+
         <section class="poke-poderes">
           <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"></ul>
+          <ul class="lista-habilidades">
+            <li>Buscando informações na PokéAPI...</li>
+          </ul>
         </section>
       </article>
 
-      <article class="card-pokemon" data-pokemon="3">
+      <article class="card-pokemon" data-pokemon="venusaur">
         <figure class="poke-figura">
-          <img class="poke-img" src="" alt="Venusaur">
+          <img class="poke-img" alt="Imagem de Venusaur" loading="lazy">
         </figure>
+
         <h2 class="poke-nome">Venusaur</h2>
-        <ul class="poke-tipos"></ul>
+
+        <ul class="poke-tipos">
+          <li class="badge bg-cinza">Carregando...</li>
+        </ul>
+
         <section class="poke-poderes">
           <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"></ul>
+          <ul class="lista-habilidades">
+            <li>Buscando informações na PokéAPI...</li>
+          </ul>
         </section>
       </article>
 
-      <article class="card-pokemon" data-pokemon="29">
+      <article class="card-pokemon" data-pokemon="nidoran-f">
         <figure class="poke-figura">
-          <img class="poke-img" src="" alt="Nidoran fêmea">
+          <img class="poke-img" alt="Imagem de Nidoran fêmea" loading="lazy">
         </figure>
+
         <h2 class="poke-nome">Nidoran♀</h2>
-        <ul class="poke-tipos"></ul>
+
+        <ul class="poke-tipos">
+          <li class="badge bg-cinza">Carregando...</li>
+        </ul>
+
         <section class="poke-poderes">
           <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"></ul>
+          <ul class="lista-habilidades">
+            <li>Buscando informações na PokéAPI...</li>
+          </ul>
         </section>
       </article>
 
-      <article class="card-pokemon" data-pokemon="30">
+      <article class="card-pokemon" data-pokemon="nidorina">
         <figure class="poke-figura">
-          <img class="poke-img" src="" alt="Nidorina">
+          <img class="poke-img" alt="Imagem de Nidorina" loading="lazy">
         </figure>
+
         <h2 class="poke-nome">Nidorina</h2>
-        <ul class="poke-tipos"></ul>
+
+        <ul class="poke-tipos">
+          <li class="badge bg-cinza">Carregando...</li>
+        </ul>
+
         <section class="poke-poderes">
           <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"></ul>
+          <ul class="lista-habilidades">
+            <li>Buscando informações na PokéAPI...</li>
+          </ul>
         </section>
       </article>
 
-      <article class="card-pokemon" data-pokemon="31">
+      <article class="card-pokemon" data-pokemon="nidoqueen">
         <figure class="poke-figura">
-          <img class="poke-img" src="" alt="Nidoqueen">
+          <img class="poke-img" alt="Imagem de Nidoqueen" loading="lazy">
         </figure>
+
         <h2 class="poke-nome">Nidoqueen</h2>
-        <ul class="poke-tipos"></ul>
+
+        <ul class="poke-tipos">
+          <li class="badge bg-cinza">Carregando...</li>
+        </ul>
+
         <section class="poke-poderes">
           <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"></ul>
+          <ul class="lista-habilidades">
+            <li>Buscando informações na PokéAPI...</li>
+          </ul>
         </section>
       </article>
 
@@ -119,8 +162,5 @@
     <p>&copy; 2026 Projeto Pokémon - Todos os direitos reservados.</p>
   </footer>
 
-  <script src="/projeto-pokemon/JavaScript/Api.js"></script>
-
 </body>
-
 </html>

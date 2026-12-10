@@ -1,30 +1,32 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <meta name="description" content="Informações sobre a Pokédex Central e seu uso da PokéAPI.">
+
   <title>Pokédex Central - Sobre</title>
-  <link rel="stylesheet" href="/projeto-pokemon/Style/global.css">
+
+  <link rel="stylesheet" href="Style/global.css">
 </head>
 
 <body>
 
   <header>
-    <a href="/projeto-pokemon/index.html" class="logo">POKÉMON SITE</a>
+    <a href="index.html" class="logo">POKÉMON SITE</a>
+
     <nav aria-label="Menu principal">
       <ul>
-        <li><a href="/projeto-pokemon/index.html">Início</a></li>
-        <li><a href="/projeto-pokemon/Sobre.html" aria-current="page">Sobre</a></li>
-        <li><a href="/projeto-pokemon/page/Cards/Card1.html">Veneno</a></li>
-        <li><a href="/projeto-pokemon/page/Cards/Card2.html">Psíquico</a></li>
-        <li><a href="/projeto-pokemon/page/Cards/Card3.html">Dragão</a></li>
-        <li><a href="/projeto-pokemon/page/Cards/Card4.html">Fada</a></li>
-        <li><a href="/projeto-pokemon/page/Criadores.html">Criadores</a></li>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="Sobre.html" aria-current="page">Sobre</a></li>
+        <li><a href="page/Cards/Card1.html">Veneno</a></li>
+        <li><a href="page/Cards/Card2.html">Psíquico</a></li>
+        <li><a href="page/Cards/Card3.html">Dragão</a></li>
+        <li><a href="page/Cards/Card4.html">Fada</a></li>
+        <li><a href="equipe.html">Criadores</a></li>
       </ul>
     </nav>
-
   </header>
 
   <main>
@@ -35,12 +37,12 @@
 
       <figure class="sobre-figura">
 
-        <img id="img-sobre" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png"
-          alt="Ilustração de uma Pokébola">
+        <img
+          src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png"
+          alt="Ilustração de uma Pokébola"
+        >
 
-        <figcaption>
-          Um símbolo do universo Pokémon
-        </figcaption>
+        <figcaption>Um símbolo do universo Pokémon</figcaption>
 
       </figure>
 
@@ -49,20 +51,26 @@
         <h2>Nossa missão</h2>
 
         <p>
-          Este site foi desenvolvido para apresentar
-          Pokémon organizados em quatro categorias:
-          Veneno, Psíquico, Dragão e Fada.
+          Este site foi desenvolvido para apresentar Pokémon
+          organizados em quatro categorias: Veneno, Psíquico,
+          Dragão e Fada.
         </p>
 
         <p>
-          Em cada página do catálogo, você encontrará
-          seis Pokémon, com imagem, nome, tipos e habilidades.
+          Em cada página do catálogo, você encontrará seis
+          Pokémon, com imagem, nome, tipos e até duas habilidades.
         </p>
 
         <p>
-          As informações e imagens são consultadas
-          automaticamente pela PokéAPI, uma API pública
-          que disponibiliza dados sobre o universo Pokémon.
+          As informações são consultadas dinamicamente na
+          PokéAPI, uma API pública. Assim, os dados exibidos
+          não precisam ser cadastrados manualmente no HTML.
+        </p>
+
+        <p>
+          O projeto utiliza HTML para estruturar as páginas,
+          CSS para a identidade visual e JavaScript para
+          realizar as requisições à API.
         </p>
 
       </article>
@@ -76,5 +84,4 @@
   </footer>
 
 </body>
-
 </html>

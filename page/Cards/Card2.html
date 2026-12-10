@@ -1,124 +1,58 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Pokémon do tipo Psíquico.">
+    <title>Pokédex Central - Tipo Psíquico</title>
 
-  <title>Pokédex Central - Tipo Psíquico</title>
-
-  <link rel="stylesheet" href="../../Style/global.css">
-  <script src="../../JavaScript/Api.js" defer></script>
+    <link rel="stylesheet" href="../../Style/global.css">
+    <script src="../../JavaScript/Api.js" defer></script>
 </head>
 
 <body class="pagina-psiquico">
 
-  <header>
-    <a href="../../index.html" class="logo">POKÉMON SITE</a>
+    <header>
 
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="../../index.html">Início</a></li>
-        <li><a href="../../Sobre.html">Sobre</a></li>
-        <li><a href="Card1.html">Veneno</a></li>
-        <li><a href="Card2.html" aria-current="page">Psíquico</a></li>
-        <li><a href="Card3.html">Dragão</a></li>
-        <li><a href="Card4.html">Fada</a></li>
-        <li><a href="../../equipe.html">Criadores</a></li>
-      </ul>
-    </nav>
-  </header>
+        <a href="../../index.html" class="logo">POKÉMON SITE</a>
 
-  <main>
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="../../index.html">Início</a></li>
+                <li><a href="../../Sobre.html">Sobre</a></li>
+                <li><a href="Card1.html">Veneno</a></li>
+                <li><a href="Card2.html" aria-current="page">Psíquico</a></li>
+                <li><a href="Card3.html">Dragão</a></li>
+                <li><a href="Card4.html">Fada</a></li>
+                <li><a href="../../equipe.html">Criadores</a></li>
+            </ul>
+        </nav>
 
-    <h1 class="titulo-pagina">Pokémon - Tipo Psíquico</h1>
+    </header>
 
-    <p class="aviso-api" role="status" aria-live="polite">
-      Carregando os Pokémon pela PokéAPI...
-    </p>
+    <main>
 
-    <section class="grid-pokemon">
+        <h1 class="titulo-pagina">
+            Cartas Pokémon - Tipo Psíquico
+        </h1>
 
-      <article class="card-pokemon" data-pokemon="gothita">
-        <figure class="poke-figura">
-          <img class="poke-img" alt="Imagem de Gothita" loading="lazy">
-        </figure>
-        <h2 class="poke-nome">Gothita</h2>
-        <ul class="poke-tipos"><li class="badge bg-cinza">Carregando...</li></ul>
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"><li>Buscando informações na PokéAPI...</li></ul>
+        <p class="aviso-api" role="status" aria-live="polite">
+            Carregando informações da PokéAPI...
+        </p>
+
+        <section
+            id="lista-pokemon"
+            class="grid-pokemon"
+            data-pokemons="gothita,gothorita,gothitelle,solosis,duosion,reuniclus"
+            aria-label="Cartas Pokémon do tipo Psíquico">
         </section>
-      </article>
 
-      <article class="card-pokemon" data-pokemon="gothorita">
-        <figure class="poke-figura">
-          <img class="poke-img" alt="Imagem de Gothorita" loading="lazy">
-        </figure>
-        <h2 class="poke-nome">Gothorita</h2>
-        <ul class="poke-tipos"><li class="badge bg-cinza">Carregando...</li></ul>
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"><li>Buscando informações na PokéAPI...</li></ul>
-        </section>
-      </article>
+    </main>
 
-      <article class="card-pokemon" data-pokemon="gothitelle">
-        <figure class="poke-figura">
-          <img class="poke-img" alt="Imagem de Gothitelle" loading="lazy">
-        </figure>
-        <h2 class="poke-nome">Gothitelle</h2>
-        <ul class="poke-tipos"><li class="badge bg-cinza">Carregando...</li></ul>
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"><li>Buscando informações na PokéAPI...</li></ul>
-        </section>
-      </article>
-
-      <article class="card-pokemon" data-pokemon="solosis">
-        <figure class="poke-figura">
-          <img class="poke-img" alt="Imagem de Solosis" loading="lazy">
-        </figure>
-        <h2 class="poke-nome">Solosis</h2>
-        <ul class="poke-tipos"><li class="badge bg-cinza">Carregando...</li></ul>
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"><li>Buscando informações na PokéAPI...</li></ul>
-        </section>
-      </article>
-
-      <article class="card-pokemon" data-pokemon="duosion">
-        <figure class="poke-figura">
-          <img class="poke-img" alt="Imagem de Duosion" loading="lazy">
-        </figure>
-        <h2 class="poke-nome">Duosion</h2>
-        <ul class="poke-tipos"><li class="badge bg-cinza">Carregando...</li></ul>
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"><li>Buscando informações na PokéAPI...</li></ul>
-        </section>
-      </article>
-
-      <article class="card-pokemon" data-pokemon="reuniclus">
-        <figure class="poke-figura">
-          <img class="poke-img" alt="Imagem de Reuniclus" loading="lazy">
-        </figure>
-        <h2 class="poke-nome">Reuniclus</h2>
-        <ul class="poke-tipos"><li class="badge bg-cinza">Carregando...</li></ul>
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades"><li>Buscando informações na PokéAPI...</li></ul>
-        </section>
-      </article>
-
-    </section>
-
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Projeto Pokémon - Todos os direitos reservados.</p>
-  </footer>
+    <footer>
+        <p>&copy; 2026 Projeto Pokémon - Todos os direitos reservados.</p>
+    </footer>
 
 </body>
 </html>

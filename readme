@@ -1,61 +1,76 @@
-# Pokédex Central — Projeto Integrador TCG
+# Pokédex Central - Projeto Integrador TCG
 
 ## Sobre o projeto
 
-Site desenvolvido para apresentar Pokémon de quatro categorias:
-Veneno, Psíquico, Dragão e Fada.
+A Pokédex Central é um site desenvolvido para apresentar
+informações sobre Pokémon organizados em quatro categorias:
 
-Cada categoria possui uma página com seis Pokémon.
-Os dados são consultados em tempo real na PokéAPI.
+- Veneno
+- Psíquico
+- Dragão
+- Fada
 
-## Tecnologias
+Cada categoria possui seis Pokémon apresentados em cards
+inspirados no estilo das cartas Pokémon TCG.
 
-- HTML5: estrutura das páginas.
-- CSS3: cores, layout e responsividade.
-- JavaScript: requisições HTTP e atualização dos cards.
-- PokéAPI: consulta das informações dos Pokémon.
-- Git e GitHub: versionamento e colaboração.
+## Tecnologias utilizadas
+
+- HTML5
+- CSS3
+- JavaScript
+- PokéAPI
+- Git e GitHub
 
 ## API utilizada
 
-Documentação:
+Documentação oficial:
 https://pokeapi.co/
 
-Endpoint:
-https://pokeapi.co/api/v2/pokemon/{nome-ou-id}
+Endpoint utilizado:
 
-## Como executar
+https://pokeapi.co/api/v2/pokemon/{id-ou-nome}
 
-1. Abra a pasta do projeto no VS Code.
-2. Instale a extensão Live Server.
-3. Abra o arquivo index.html.
-4. Clique com o botão direito.
-5. Selecione Open with Live Server.
+## Informações apresentadas
 
-É necessário ter conexão com a internet para consultar a API.
+Cada carta apresenta:
 
-## Páginas do projeto
+- Número de identificação (ID)
+- Nome do Pokémon
+- Imagem oficial
+- Tipos
+- Altura
+- Peso
+- Habilidades
+
+## Conversão das medidas
+
+A PokéAPI fornece a altura em decímetros
+e o peso em hectogramas.
+
+O JavaScript realiza a conversão:
+
+- Altura: decímetros para metros.
+- Peso: hectogramas para quilogramas.
+
+## Estrutura do projeto
 
 - index.html: página inicial.
 - Sobre.html: apresentação do projeto.
-- equipe.html: integrantes do grupo.
-- Card1.html: Pokémon do tipo Veneno.
-- Card2.html: Pokémon do tipo Psíquico.
-- Card3.html: Pokémon do tipo Dragão.
-- Card4.html: Pokémon do tipo Fada.
+- equipe.html: integrantes.
+- Style/global.css: estilização.
+- JavaScript/Api.js: consumo da API.
+- page/Cards/Card1.html: tipo Veneno.
+- page/Cards/Card2.html: tipo Psíquico.
+- page/Cards/Card3.html: tipo Dragão.
+- page/Cards/Card4.html: tipo Fada.
 
-## Funcionalidades
+## Como executar
 
-- Consulta de dados pela PokéAPI.
-- Exibição de imagens dos Pokémon.
-- Exibição de nomes e tipos.
-- Exibição de habilidades.
-- Tratamento de erros.
-- Layout responsivo.
+1. Abrir a pasta no VS Code.
+2. Instalar a extensão Live Server.
+3. Abrir o index.html.
+4. Clicar com o botão direito.
+5. Selecionar Open with Live Server.
 
-## Colaboração
-
-Cada integrante deve participar do desenvolvimento,
-realizar testes e registrar suas alterações no GitHub.
-A divisão das tarefas deve representar o trabalho
-realmente realizado pelo grupo.
+É necessário ter conexão com a internet
+para carregar os dados da PokéAPI.

@@ -1,166 +1,58 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Pokémon do tipo Veneno.">
+    <title>Pokédex Central - Tipo Veneno</title>
 
-  <title>Pokédex Central - Tipo Veneno</title>
-
-  <link rel="stylesheet" href="../../Style/global.css">
-  <script src="../../JavaScript/Api.js" defer></script>
+    <link rel="stylesheet" href="../../Style/global.css">
+    <script src="../../JavaScript/Api.js" defer></script>
 </head>
 
 <body class="pagina-veneno">
 
-  <header>
-    <a href="../../index.html" class="logo">POKÉMON SITE</a>
+    <header>
 
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="../../index.html">Início</a></li>
-        <li><a href="../../Sobre.html">Sobre</a></li>
-        <li><a href="Card1.html" aria-current="page">Veneno</a></li>
-        <li><a href="Card2.html">Psíquico</a></li>
-        <li><a href="Card3.html">Dragão</a></li>
-        <li><a href="Card4.html">Fada</a></li>
-        <li><a href="../../equipe.html">Criadores</a></li>
-      </ul>
-    </nav>
-  </header>
+        <a href="../../index.html" class="logo">POKÉMON SITE</a>
 
-  <main>
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="../../index.html">Início</a></li>
+                <li><a href="../../Sobre.html">Sobre</a></li>
+                <li><a href="Card1.html" aria-current="page">Veneno</a></li>
+                <li><a href="Card2.html">Psíquico</a></li>
+                <li><a href="Card3.html">Dragão</a></li>
+                <li><a href="Card4.html">Fada</a></li>
+                <li><a href="../../equipe.html">Criadores</a></li>
+            </ul>
+        </nav>
 
-    <h1 class="titulo-pagina">Pokémon - Tipo Veneno</h1>
+    </header>
 
-    <p class="aviso-api" role="status" aria-live="polite">
-      Carregando os Pokémon pela PokéAPI...
-    </p>
+    <main>
 
-    <section class="grid-pokemon">
+        <h1 class="titulo-pagina">
+            Cartas Pokémon - Tipo Veneno
+        </h1>
 
-      <article class="card-pokemon" data-pokemon="bulbasaur">
-        <figure class="poke-figura">
-          <img class="poke-img" alt="Imagem de Bulbasaur" loading="lazy">
-        </figure>
+        <p class="aviso-api" role="status" aria-live="polite">
+            Carregando informações da PokéAPI...
+        </p>
 
-        <h2 class="poke-nome">Bulbasaur</h2>
-
-        <ul class="poke-tipos">
-          <li class="badge bg-cinza">Carregando...</li>
-        </ul>
-
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades">
-            <li>Buscando informações na PokéAPI...</li>
-          </ul>
+        <section
+            id="lista-pokemon"
+            class="grid-pokemon"
+            data-pokemons="1,2,3,29,30,31"
+            aria-label="Cartas Pokémon do tipo Veneno">
         </section>
-      </article>
 
-      <article class="card-pokemon" data-pokemon="ivysaur">
-        <figure class="poke-figura">
-          <img class="poke-img" alt="Imagem de Ivysaur" loading="lazy">
-        </figure>
+    </main>
 
-        <h2 class="poke-nome">Ivysaur</h2>
-
-        <ul class="poke-tipos">
-          <li class="badge bg-cinza">Carregando...</li>
-        </ul>
-
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades">
-            <li>Buscando informações na PokéAPI...</li>
-          </ul>
-        </section>
-      </article>
-
-      <article class="card-pokemon" data-pokemon="venusaur">
-        <figure class="poke-figura">
-          <img class="poke-img" alt="Imagem de Venusaur" loading="lazy">
-        </figure>
-
-        <h2 class="poke-nome">Venusaur</h2>
-
-        <ul class="poke-tipos">
-          <li class="badge bg-cinza">Carregando...</li>
-        </ul>
-
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades">
-            <li>Buscando informações na PokéAPI...</li>
-          </ul>
-        </section>
-      </article>
-
-      <article class="card-pokemon" data-pokemon="nidoran-f">
-        <figure class="poke-figura">
-          <img class="poke-img" alt="Imagem de Nidoran fêmea" loading="lazy">
-        </figure>
-
-        <h2 class="poke-nome">Nidoran♀</h2>
-
-        <ul class="poke-tipos">
-          <li class="badge bg-cinza">Carregando...</li>
-        </ul>
-
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades">
-            <li>Buscando informações na PokéAPI...</li>
-          </ul>
-        </section>
-      </article>
-
-      <article class="card-pokemon" data-pokemon="nidorina">
-        <figure class="poke-figura">
-          <img class="poke-img" alt="Imagem de Nidorina" loading="lazy">
-        </figure>
-
-        <h2 class="poke-nome">Nidorina</h2>
-
-        <ul class="poke-tipos">
-          <li class="badge bg-cinza">Carregando...</li>
-        </ul>
-
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades">
-            <li>Buscando informações na PokéAPI...</li>
-          </ul>
-        </section>
-      </article>
-
-      <article class="card-pokemon" data-pokemon="nidoqueen">
-        <figure class="poke-figura">
-          <img class="poke-img" alt="Imagem de Nidoqueen" loading="lazy">
-        </figure>
-
-        <h2 class="poke-nome">Nidoqueen</h2>
-
-        <ul class="poke-tipos">
-          <li class="badge bg-cinza">Carregando...</li>
-        </ul>
-
-        <section class="poke-poderes">
-          <h3>Habilidades:</h3>
-          <ul class="lista-habilidades">
-            <li>Buscando informações na PokéAPI...</li>
-          </ul>
-        </section>
-      </article>
-
-    </section>
-
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Projeto Pokémon - Todos os direitos reservados.</p>
-  </footer>
+    <footer>
+        <p>&copy; 2026 Projeto Pokémon - Todos os direitos reservados.</p>
+    </footer>
 
 </body>
 </html>

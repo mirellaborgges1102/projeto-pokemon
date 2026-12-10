@@ -9,7 +9,7 @@ const tipos = {
 
 const cores = {
   poison:"bg-roxo", psychic:"bg-rosa",
-  dragon:"bg-azul", fairy:"bg-rosa-claro", grass:"bg-verde"
+  dragon:"bg-azul", fairy:"bg-rosa-claro"
 };
 
 const formatar = n => n.split("-").map(p =>
@@ -22,15 +22,10 @@ async function carregar(id, area) {
   card.innerHTML = `
     <figure><img class="poke-img" loading="lazy"></figure>
     <h2 class="poke-nome">Carregando...</h2>
-    <p class="poke-id"></p>
-    <p class="poke-altura"></p>
-    <p class="poke-peso"></p>
-    <ul class="poke-tipos"></ul>
-    <section class="poke-poderes">
-      <h3>Habilidades:</h3>
-      <ul class="lista-habilidades"></ul>
-    </section>`;
-
+    <p class="poke-id"></p><p class="poke-altura"></p>
+    <p class="poke-peso"></p><ul class="poke-tipos"></ul>
+    <section class="poke-poderes"><h3>Habilidades:</h3>
+    <ul class="lista-habilidades"></ul></section>`;
   area.appendChild(card);
 
   try {
@@ -40,31 +35,25 @@ async function carregar(id, area) {
 
     card.querySelector(".poke-nome").textContent = formatar(p.name);
     card.querySelector(".poke-id").textContent = `ID: #${p.id}`;
-    card.querySelector(".poke-altura").textContent =
-      `Altura: ${(p.height / 10).toFixed(1)} m`;
-    card.querySelector(".poke-peso").textContent =
-      `Peso: ${(p.weight / 10).toFixed(1)} kg`;
+    card.querySelector(".poke-altura").textContent = `Altura: ${(p.height/10).toFixed(1)} m`;
+    card.querySelector(".poke-peso").textContent = `Peso: ${(p.weight/10).toFixed(1)} kg`;
 
     const img = card.querySelector(".poke-img");
-    img.src = p.sprites.other["official-artwork"].front_default ||
-      p.sprites.front_default || "";
+    img.src = p.sprites.other["official-artwork"].front_default || p.sprites.front_default || "";
     img.alt = formatar(p.name);
 
-    const lista = card.querySelector(".poke-tipos");
     p.types.forEach(({type}) => {
       const li = document.createElement("li");
       li.className = `badge ${cores[type.name] || "bg-cinza"}`;
       li.textContent = tipos[type.name] || formatar(type.name);
-      lista.appendChild(li);
+      card.querySelector(".poke-tipos").appendChild(li);
     });
 
-    const hab = card.querySelector(".lista-habilidades");
-    p.abilities.slice(0, 2).forEach(({ability}) => {
+    p.abilities.slice(0,2).forEach(({ability}) => {
       const li = document.createElement("li");
       li.textContent = formatar(ability.name);
-      hab.appendChild(li);
+      card.querySelector(".lista-habilidades").appendChild(li);
     });
-
   } catch (e) {
     console.error("Erro:", id, e);
     card.querySelector(".poke-nome").textContent = "Erro ao carregar";
@@ -74,10 +63,51 @@ async function carregar(id, area) {
 document.addEventListener("DOMContentLoaded", async () => {
   const area = document.querySelector(".grid-pokemon");
   const aviso = document.querySelector(".aviso-api");
+  const botao = document.querySelector(".btn-carregar-mais");
   if (!area) return;
 
-  const ids = area.dataset.pokemons.split(",");
-  await Promise.all(ids.map(id => carregar(id.trim(), area)));
+  const carregados = new Set(area.dataset.pokemons.split(",").map(id => id.trim()));
+  const tipo = area.dataset.tipo;
 
+  await Promise.all([...carregados].map(id => carregar(id, area)));
   if (aviso) aviso.textContent = "Pokémon carregados com sucesso!";
+
+  try {
+    const r = await fetch(`https://pokeapi.co/api/v2/type/${tipo}`);
+    if (!r.ok) throw new Error("Erro na categoria");
+
+    const dados = await r.json();
+    const lista = dados.pokemon.map(item =>
+      item.pokemon.url.split("/").filter(Boolean).pop()
+    ).filter(id => !carregados.has(id));
+
+    let indice = 0;
+
+    if (!botao) return;
+
+    botao.addEventListener("click", async () => {
+      botao.disabled = true;
+      botao.textContent = "Carregando...";
+
+      const novos = lista.slice(indice, indice + 6);
+      indice += novos.length;
+
+      await Promise.all(novos.map(id => {
+        carregados.add(id);
+        return carregar(id, area);
+      }));
+
+      botao.textContent = indice < lista.length
+        ? "Carregar mais Pokémon"
+        : "Todos os Pokémon foram carregados!";
+
+      botao.disabled = indice >= lista.length;
+    });
+  } catch (e) {
+    console.error("Erro:", e);
+    if (botao) {
+      botao.textContent = "Erro ao buscar Pokémon";
+      botao.disabled = true;
+    }
+  }
 });

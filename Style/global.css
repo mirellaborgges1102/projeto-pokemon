@@ -770,3 +770,36 @@ footer {
   outline: 3px solid #FFDE00;
   outline-offset: 3px;
 }
+
+
+/* Botão para carregar mais Pokémon */
+.btn-carregar-mais {
+    display: block;
+    margin: 30px auto;
+    padding: 14px 30px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: #3B4CCA;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Efeito ao passar o mouse */
+.btn-carregar-mais:hover {
+    background-color: #29369B;
+    transform: scale(1.05);
+}
+
+/* Aparência enquanto carrega */
+.btn-carregar-mais:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}

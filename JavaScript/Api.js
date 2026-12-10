@@ -1,230 +1,110 @@
+
 // CONSUMO DA POKEAPI
-// Documentação: https://pokeapi.com
 
 document.addEventListener("DOMContentLoaded", () => {
-
-    const listaPokemon = document.querySelector("#lista-pokemon");
+    const lista = document.querySelector("#lista-pokemon");
     const aviso = document.querySelector(".aviso-api");
+    if (!lista) return;
 
-    if (!listaPokemon) return;
+    const ids = lista.dataset.pokemons.split(",").map(id => id.trim());
 
-    const identificacoes = listaPokemon.dataset.pokemons
-        .split(",")
-        .map(id => id.trim());
-
-    // Tradução dos tipos
-    const nomesTipos = {
-        normal: "Normal", fire: "Fogo", water: "Água",
-        electric: "Elétrico", grass: "Planta", ice: "Gelo",
-        fighting: "Lutador", poison: "Veneno", ground: "Terra",
-        flying: "Voador", psychic: "Psíquico", bug: "Inseto",
-        rock: "Pedra", ghost: "Fantasma", dragon: "Dragão",
-        dark: "Sombrio", steel: "Aço", fairy: "Fada"
+    const tipos = {
+        normal: "Normal", fire: "Fogo", water: "Água", electric: "Elétrico",
+        grass: "Planta", ice: "Gelo", fighting: "Lutador", poison: "Veneno",
+        ground: "Terra", flying: "Voador", psychic: "Psíquico", bug: "Inseto",
+        rock: "Pedra", ghost: "Fantasma", dragon: "Dragão", dark: "Sombrio",
+        steel: "Aço", fairy: "Fada"
     };
 
-    // Cores dos tipos
-    const coresTipos = {
-        normal: "bg-cinza", fire: "bg-vermelho",
-        water: "bg-azul-agua", electric: "bg-amarelo",
-        grass: "bg-verde", ice: "bg-gelo",
-        fighting: "bg-vermelho", poison: "bg-roxo",
-        ground: "bg-terra", flying: "bg-azul",
-        psychic: "bg-rosa", bug: "bg-verde",
-        rock: "bg-terra", ghost: "bg-roxo",
-        dragon: "bg-azul", dark: "bg-cinza",
-        steel: "bg-cinza", fairy: "bg-rosa-claro"
+    const cores = {
+        normal: "bg-cinza", fire: "bg-vermelho", water: "bg-azul-agua",
+        electric: "bg-amarelo", grass: "bg-verde", ice: "bg-gelo",
+        fighting: "bg-vermelho", poison: "bg-roxo", ground: "bg-terra",
+        flying: "bg-azul", psychic: "bg-rosa", bug: "bg-verde",
+        rock: "bg-terra", ghost: "bg-roxo", dragon: "bg-azul",
+        dark: "bg-cinza", steel: "bg-cinza", fairy: "bg-rosa-claro"
     };
 
-    // Formata os nomes
-    function formatarNome(nome) {
+    const formatar = nome => {
         if (nome === "nidoran-f") return "Nidoran♀";
         if (nome === "nidoran-m") return "Nidoran♂";
+        return nome.split("-").map(p => p[0].toUpperCase() + p.slice(1)).join(" ");
+    };
 
-        return nome.split("-")
-            .map(p => p.charAt(0).toUpperCase() + p.slice(1))
-            .join(" ");
-    }
-
-    // Cria o card
-    function criarCard() {
+    async function carregar(id) {
         const card = document.createElement("article");
-
         card.className = "card-pokemon";
-
         card.innerHTML = `
-            <div class="tcg-topo">
-                <span class="poke-id">Carregando ID...</span>
-                <span class="tcg-selo">POKÉMON TCG</span>
-            </div>
-
+            <div class="tcg-topo"><span class="poke-id">Carregando ID...</span><span class="tcg-selo">POKÉMON TCG</span></div>
             <h2 class="poke-nome">Carregando...</h2>
-
-            <figure class="poke-figura">
-                <img class="poke-img" alt="Imagem do Pokémon" loading="lazy">
-            </figure>
-
-            <ul class="poke-tipos" aria-label="Tipos do Pokémon">
-                <li class="badge bg-cinza">Carregando...</li>
-            </ul>
-
+            <figure class="poke-figura"><img class="poke-img" alt="Imagem do Pokémon" loading="lazy"></figure>
+            <ul class="poke-tipos" aria-label="Tipos do Pokémon"><li class="badge bg-cinza">Carregando...</li></ul>
             <div class="poke-medidas">
-                <div>
-                    <span>ALTURA</span>
-                    <strong class="poke-altura">—</strong>
-                </div>
-                <div>
-                    <span>PESO</span>
-                    <strong class="poke-peso">—</strong>
-                </div>
+                <div><span>ALTURA</span><strong class="poke-altura">—</strong></div>
+                <div><span>PESO</span><strong class="poke-peso">—</strong></div>
             </div>
-
-            <section class="poke-poderes">
-                <h3>Habilidades</h3>
-                <ul class="lista-habilidades">
-                    <li>Buscando informações...</li>
-                </ul>
-            </section>
-
-            <div class="tcg-rodape">
-                POKÉDEX CENTRAL • DADOS POKÉAPI
-            </div>
+            <section class="poke-poderes"><h3>Habilidades</h3><ul class="lista-habilidades"><li>Buscando informações...</li></ul></section>
+            <div class="tcg-rodape">POKÉDEX CENTRAL • DADOS POKÉAPI</div>
         `;
-
-        return card;
-    }
-
-    // Cria as etiquetas dos tipos
-    function criarBadge(tipo) {
-        const badge = document.createElement("li");
-
-        badge.className = `badge ${coresTipos[tipo] || "bg-cinza"}`;
-        badge.textContent = nomesTipos[tipo] || formatarNome(tipo);
-
-        return badge;
-    }
-
-    // Busca os dados do Pokémon
-    async function carregarPokemon(id) {
-        const card = criarCard();
-        listaPokemon.appendChild(card);
+        lista.appendChild(card);
 
         try {
-            const resposta = await fetch(
-                `https://pokeapi.co/api/v2/pokemon/${id}`
-            );
+            const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
+            if (!resposta.ok) throw new Error("Erro na API");
+            const p = await resposta.json();
+            const nome = formatar(p.name);
 
-            if (!resposta.ok) throw new Error("Erro ao buscar Pokémon");
-
-            const pokemon = await resposta.json();
-
-            // ID e nome
-            card.querySelector(".poke-id").textContent =
-                `Nº ${String(pokemon.id).padStart(3, "0")} | ID #${pokemon.id}`;
-
-            const nome = formatarNome(pokemon.name);
+            card.querySelector(".poke-id").textContent = `Nº ${String(p.id).padStart(3, "0")} | ID #${p.id}`;
             card.querySelector(".poke-nome").textContent = nome;
 
-            // Imagem
-            const imagem = pokemon.sprites.other?.["official-artwork"]?.front_default ||
-                pokemon.sprites.other?.home?.front_default ||
-                pokemon.sprites.front_default;
+            const imagem = p.sprites.other?.["official-artwork"]?.front_default || p.sprites.other?.home?.front_default || p.sprites.front_default;
+            card.querySelector(".poke-img").src = imagem || "";
+            card.querySelector(".poke-img").alt = `Imagem de ${nome}`;
 
-            const elementoImagem = card.querySelector(".poke-img");
-
-            if (imagem) elementoImagem.src = imagem;
-
-            elementoImagem.alt = `Imagem de ${nome}`;
-
-            // Tipos
             const listaTipos = card.querySelector(".poke-tipos");
             listaTipos.replaceChildren();
-
-            pokemon.types.forEach(item => {
-                listaTipos.appendChild(criarBadge(item.type.name));
+            p.types.forEach(item => {
+                const tipo = item.type.name;
+                const badge = document.createElement("li");
+                badge.className = `badge ${cores[tipo] || "bg-cinza"}`;
+                badge.textContent = tipos[tipo] || formatar(tipo);
+                listaTipos.appendChild(badge);
             });
 
-            // Altura e peso
-            card.querySelector(".poke-altura").textContent =
-                `${(pokemon.height / 10).toLocaleString("pt-BR", {
-                    minimumFractionDigits: 1,
-                    maximumFractionDigits: 1
-                })} m`;
+            card.querySelector(".poke-altura").textContent = (p.height / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " m";
+            card.querySelector(".poke-peso").textContent = (p.weight / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " kg";
 
-            card.querySelector(".poke-peso").textContent =
-                `${(pokemon.weight / 10).toLocaleString("pt-BR", {
-                    minimumFractionDigits: 1,
-                    maximumFractionDigits: 1
-                })} kg`;
-
-            // Habilidades
-            const listaHabilidades = card.querySelector(".lista-habilidades");
-            listaHabilidades.replaceChildren();
-
-            pokemon.abilities.slice(0, 2).forEach(item => {
-                const habilidade = document.createElement("li");
-                habilidade.textContent = formatarNome(item.ability.name);
-                listaHabilidades.appendChild(habilidade);
+            const habilidades = card.querySelector(".lista-habilidades");
+            habilidades.replaceChildren();
+            p.abilities.slice(0, 2).forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = formatar(item.ability.name);
+                habilidades.appendChild(li);
             });
-
-            if (pokemon.abilities.length === 0) {
-                const habilidade = document.createElement("li");
-                habilidade.textContent = "Não informado";
-                listaHabilidades.appendChild(habilidade);
-            }
+            if (!p.abilities.length) habilidades.innerHTML = "<li>Não informado</li>";
 
             card.dataset.carregado = "true";
-
         } catch (erro) {
             console.error(`Erro ao carregar Pokémon ${id}:`, erro);
-
             card.querySelector(".poke-id").textContent = "ID indisponível";
             card.querySelector(".poke-nome").textContent = `Pokémon ${id}`;
             card.querySelector(".poke-altura").textContent = "—";
             card.querySelector(".poke-peso").textContent = "—";
             card.querySelector(".poke-img").alt = "Imagem indisponível";
-
-            const tipos = card.querySelector(".poke-tipos");
-            tipos.replaceChildren();
-
-            const erroTipo = document.createElement("li");
-            erroTipo.className = "badge bg-cinza";
-            erroTipo.textContent = "Indisponível";
-            tipos.appendChild(erroTipo);
-
-            const habilidades = card.querySelector(".lista-habilidades");
-            habilidades.replaceChildren();
-
-            const mensagem = document.createElement("li");
-            mensagem.textContent =
-                "Não foi possível carregar os dados. Verifique sua conexão.";
-
-            habilidades.appendChild(mensagem);
-
+            card.querySelector(".poke-tipos").innerHTML = '<li class="badge bg-cinza">Indisponível</li>';
+            card.querySelector(".lista-habilidades").textContent = "Não foi possível carregar os dados. Verifique sua conexão.";
             card.dataset.erro = "true";
         }
     }
 
-    // Inicia o catálogo
-    async function iniciarCatalogo() {
-        if (aviso) {
-            aviso.textContent = "Carregando informações oficiais da PokéAPI...";
-        }
-
-        await Promise.all(
-            identificacoes.map(id => carregarPokemon(id))
-        );
-
-        const erros = document.querySelectorAll(
-            '.card-pokemon[data-erro="true"]'
-        ).length;
-
-        if (aviso) {
-            aviso.textContent = erros === 0
-                ? "Todas as cartas foram carregadas com sucesso!"
-                : `${erros} Pokémon não puderam ser carregados. Verifique a conexão.`;
-        }
+    async function iniciar() {
+        if (aviso) aviso.textContent = "Carregando informações oficiais da PokéAPI...";
+        await Promise.all(ids.map(carregar));
+        const erros = document.querySelectorAll('.card-pokemon[data-erro="true"]').length;
+        if (aviso) aviso.textContent = erros === 0
+            ? "Todas as cartas foram carregadas com sucesso!"
+            : `${erros} Pokémon não puderam ser carregados. Verifique a conexão.`;
     }
 
-    iniciarCatalogo();
-
+    iniciar();
 });
